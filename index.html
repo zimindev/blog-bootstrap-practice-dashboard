@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap Practice: An Admin Panel with a Sidebar | Demo</title>
+  <link rel="icon" href="data:,">
+  <link rel="canonical" href="https://blog.zimin.dev/bootstrap-admin-dashboard-layout-sidebar-example/">
+  <style>
+    /* demo page: background, font and form controls */
+    :root { color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; font: 1rem/1.5 system-ui, sans-serif; color: #e6edf3; background: #0d1117; }
+    a { color: #79c0ff; }
+    code { padding: 2px 6px; background: #21262d; border-radius: 5px; }
+    button { padding: 11px 20px; font: inherit; color: #fff; background: #1f6feb; border: 0; border-radius: 10px; cursor: pointer; }
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea { padding: 10px 12px; font: inherit; border: 2px solid #484f58; border-radius: 10px; }
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<label for="code">Change the code: the result below changes at once</label>
+<textarea id="code" rows="14" spellcheck="false" autocapitalize="off">&lt;div class="d-lg-flex min-vh-100"&gt;
+  &lt;aside class="offcanvas-lg offcanvas-start bg-body-tertiary border-end flex-shrink-0" tabindex="-1" id="side"
+         aria-labelledby="side-title" style="width: 240px"&gt;
+    &lt;div class="offcanvas-header"&gt;
+      &lt;h2 class="offcanvas-title h5" id="side-title"&gt;🪴 Green Corner&lt;/h2&gt;
+      &lt;button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#side" aria-label="Close"&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="offcanvas-body d-block p-3"&gt;
+      &lt;p class="h5 d-none d-lg-block mb-4"&gt;🪴 Green Corner&lt;/p&gt;
+      &lt;ul class="nav nav-pills flex-column"&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link active" aria-current="page" href="#"&gt;📊 Overview&lt;/a&gt;&lt;/li&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link link-body-emphasis" href="#"&gt;📦 Orders&lt;/a&gt;&lt;/li&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link link-body-emphasis" href="#"&gt;🌿 Plants&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/aside&gt;
+
+  &lt;main class="flex-grow-1 p-3 p-lg-4" style="min-width: 0"&gt;
+    &lt;div class="d-flex align-items-center gap-2 mb-4"&gt;
+      &lt;button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas"
+              data-bs-target="#side" aria-controls="side" aria-label="Menu"&gt;☰&lt;/button&gt;
+      &lt;h1 class="h4 mb-0 me-auto"&gt;Overview&lt;/h1&gt;
+      &lt;button class="btn btn-outline-secondary" type="button" id="theme" aria-label="Change the theme"&gt;🌙&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row row-cols-2 row-cols-xl-4 g-3 mb-4"&gt;
+      &lt;div class="col"&gt;&lt;div class="card h-100"&gt;&lt;div class="card-body"&gt;
+        &lt;div class="text-body-secondary small"&gt;Orders&lt;/div&gt;&lt;div class="h3 mb-0"&gt;128&lt;/div&gt;
+        &lt;small class="text-success-emphasis"&gt;▲ 12% this week&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="col"&gt;&lt;div class="card h-100"&gt;&lt;div class="card-body"&gt;
+        &lt;div class="text-body-secondary small"&gt;Money&lt;/div&gt;&lt;div class="h3 mb-0"&gt;$3,420&lt;/div&gt;
+        &lt;small class="text-success-emphasis"&gt;▲ 8% this week&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="col"&gt;&lt;div class="card h-100"&gt;&lt;div class="card-body"&gt;
+        &lt;div class="text-body-secondary small"&gt;Returns&lt;/div&gt;&lt;div class="h3 mb-0"&gt;4&lt;/div&gt;
+        &lt;small class="text-danger-emphasis"&gt;▲ 1 more&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="col"&gt;&lt;div class="card h-100"&gt;&lt;div class="card-body"&gt;
+        &lt;div class="text-body-secondary small"&gt;The plan of the month&lt;/div&gt;&lt;div class="h3 mb-2"&gt;68%&lt;/div&gt;
+        &lt;div class="progress" role="progressbar" aria-label="The plan" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" style="height: 6px"&gt;
+          &lt;div class="progress-bar bg-success" style="width: 68%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="card"&gt;
+      &lt;div class="card-header d-flex flex-wrap gap-2 align-items-center"&gt;
+        &lt;span class="me-auto"&gt;New orders&lt;/span&gt;
+        &lt;input type="search" class="form-control form-control-sm w-auto" id="search" placeholder="Search" aria-label="Search in orders"&gt;
+      &lt;/div&gt;
+      &lt;div class="table-responsive"&gt;
+        &lt;table class="table table-hover align-middle mb-0"&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Client&lt;/th&gt;&lt;th scope="col"&gt;Plant&lt;/th&gt;&lt;th scope="col" class="text-end"&gt;Sum&lt;/th&gt;&lt;th scope="col"&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody id="orders"&gt;&lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const orders = [
+    { client: 'Anna', plant: 'Fern', sum: 15, status: 'Paid' },
+    { client: 'Marko', plant: 'Cactus', sum: 9, status: 'Waiting' },
+    { client: 'Olena', plant: 'Palm', sum: 40, status: 'Paid' },
+    { client: 'Ivan', plant: 'Cactus', sum: 18, status: 'Cancelled' },
+  ];
+  const colors = { Paid: 'text-bg-success', Waiting: 'text-bg-warning', Cancelled: 'text-bg-danger' };
+  const body = document.querySelector('#orders');
+
+  function show(text = '') {
+    const found = orders.filter((order) =&gt;
+      Object.values(order).join(' ').toLowerCase().includes(text.trim().toLowerCase()));
+
+    body.innerHTML = found.length ? '' : '&lt;tr&gt;&lt;td colspan="4" class="text-center text-body-secondary py-4"&gt;Nothing found&lt;/td&gt;&lt;/tr&gt;';
+
+    for (const order of found) {
+      const row = body.insertRow();
+      row.insertCell().textContent = order.client;
+      row.insertCell().textContent = order.plant;
+      row.insertCell().textContent = '$' + order.sum;
+      row.cells[2].className = 'text-end';
+      const badge = document.createElement('span');
+      badge.className = 'badge ' + colors[order.status];
+      badge.textContent = order.status;
+      row.insertCell().append(badge);
+    }
+  }
+
+  document.querySelector('#search').addEventListener('input', (event) =&gt; show(event.target.value));
+  document.querySelector('#theme').addEventListener('click', () =&gt; {
+    const root = document.documentElement;
+    root.dataset.bsTheme = root.dataset.bsTheme === 'dark' ? 'light' : 'dark';
+  });
+  show();
+&lt;/script&gt;</textarea>
+<div class="tools">
+  <button type="button" data-width="375" aria-pressed="false">📱 Phone</button>
+  <button type="button" data-width="768" aria-pressed="false">Tablet</button>
+  <button type="button" data-width="1200" aria-pressed="true">🖥 Desktop</button>
+  <button type="button" data-width="0" aria-pressed="false">Fit</button>
+  <span id="status" role="status"></span>
+</div>
+<div id="frame"><iframe id="output" title="Result" sandbox="allow-scripts allow-forms"></iframe></div>
+  <script src="script.js"></script>
+</body>
+</html>
